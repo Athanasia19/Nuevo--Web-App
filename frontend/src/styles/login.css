@@ -1,0 +1,63 @@
+.login_btn {
+  padding: 4px; /* Thin border */
+  border: none;
+  border-radius: 999px; /* Oval shape */
+  background: linear-gradient(
+    0deg,
+    rgba(237, 28, 36, 1) 0%,
+    rgba(237, 28, 36, 1) 20%,
+    /* rgba(255, 213, 0, 1) 20%,
+    rgba(255, 213, 0, 1) 80%, */
+    rgba(0, 91, 187, 1) 80%,
+    rgba(0, 91, 187, 1) 100%
+  );
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.login_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.login_btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login_btn_content {
+  width: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: larger;
+  font-weight: bold;
+  color: rgb(245, 192, 1);
+  gap: 10px;
+  transition: background 0.3s ease;
+}
+
+.login_btn:hover .login_btn_content {
+  background: #fdfdfd;
+  cursor: pointer;
+  color: rgb(0, 91, 187);
+}
+
+.login_btn svg {
+  width: 30px;
+  height: 30px;
+  color: rgb(245, 192, 1);
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.login_btn:hover svg {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 4px rgba(28, 57, 142, 0.4));
+  color: rgb(0, 91, 187);
+}
