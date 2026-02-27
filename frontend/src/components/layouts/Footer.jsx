@@ -1,8 +1,8 @@
 const Footer = () => {
   return (
-    <>
-      <h1 className="text-blue-500 font-bold text-5xl">Footer Template</h1>
-    </>
+    <div className="sticky flex border-t py-4 items-center justify-center">
+      <h2 className="">© 2026 | Nuevo V2. All Rights Reserved.</h2>
+    </div>
   );
 };
 
