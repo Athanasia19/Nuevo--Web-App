@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useLogin } from "../hooks/useLogin";
 
 const LoginPage = () => {
@@ -39,7 +39,7 @@ const LoginPage = () => {
   };
   return (
     <div className="relative min-h-screen flex items-center justify-center px-5  gap-10 sm:gap-20 bg-[#F7FBFE]">
-      <div className="w-[40vw] h-[70vh] flex flex-col px-20 space-y-6 rounded-lg">
+      <div className="w-[60vw] sm:w-[40vw] h-[70vh] flex flex-col px-5 sm:px-20 space-y-6 z-10 rounded-lg">
         <div className="flex flex-row items-center justify-center pb-5">
           <h1 className="font-bold text-2xl">LOGIN</h1>
         </div>
@@ -67,22 +67,25 @@ const LoginPage = () => {
           <div className="flex items-center justify-end">
             <p className="text-sm">Forget Password?</p>
           </div>
-          <button
-            type="submit"
-            onClick={handleSubmit}
-            className="bg-black px-3 sm:px-10 py-2 text-white text-sm sm:text-lg font-normal rounded-4xl">
-            Login
-          </button>
-          <p className="text-sm">Not registered yet?
-            <a href="/auth/register"
-              className="text-blue-700 focus:text-violet-600 font-semibold">
-              Create an Account
-            </a>
-          </p>
+          <div className="flex items-center justify-center">
+            <button
+              type="submit"
+              onClick={handleSubmit}
+              className="w-[20vw] sm:w-[10vw] bg-black py-2 text-white text-sm sm:text-lg font-normal text-center rounded-4xl">
+              Login
+            </button>
+          </div>
         </form>
 
+        <p className="text-sm">
+          Not registered yet?
+          <Link to="/register"
+            className="text-blue-700 focus:text-violet-600 font-semibold pl-2">
+            Create an Account
+          </Link>
+        </p>
       </div>
-      <div>
+      <div className="hidden sm:flex">
         <img
           src="https://images.pexels.com/photos/1055272/pexels-photo-1055272.jpeg"
           alt="Cupcake"
