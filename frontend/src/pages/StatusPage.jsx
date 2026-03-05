@@ -4,22 +4,22 @@ const STATUS_DETAILS = {
   401: {
     title: "401 - Unauthorized",
     message: "You must be logged in to access this page.",
-    redirectTo: "/",
+    redirectTo: "/login",
   },
   403: {
     title: "403 - Forbidden",
     message: "You do not have permission to view this page.",
-    redirectTo: "/bplo/dashboard",
+    redirectTo: "/",
   },
   404: {
     title: "404 - Not Found",
     message: "The page you're looking for doesn't exist.",
-    redirectTo: "/bplo/dashboard",
+    redirectTo: "/",
   },
   default: {
     title: "Something Went Wrong",
     message: "An unexpected error occurred. Please try again later.",
-    redirectTo: "/bplo/dashboard",
+    redirectTo: "/",
   },
 };
 
@@ -28,9 +28,9 @@ const StatusPage = ({ status }) => {
   const info = STATUS_DETAILS[status] || STATUS_DETAILS.default;
 
   const buttonLabel =
-    info.redirectTo === "/"
+    info.redirectTo === "/login"
       ? "Go Back to Login"
-      : info.redirectTo === "/home"
+      : info.redirectTo === "/"
         ? "Go Back to Home"
         : "Go Back";
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { useRegister } from "../hooks/useRegister";
+import { Link, useNavigate } from "react-router-dom";
+import { useRegister } from "../hooks/Auth/useRegister";
 
 const RegisterPage = () => {
     const navigate = useNavigate();
@@ -18,7 +18,7 @@ const RegisterPage = () => {
    const { mutate: userRegister } = useRegister({
        onSuccess: (data) => {
          console.log("Register Success Payload:", data);
-         if (data?.success) navigate("/");
+         if (data?.success) navigate("/login");
          else setFatalErrorMsg(data?.message ?? "Login failed.");
        },
        onError: (error) => {

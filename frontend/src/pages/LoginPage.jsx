@@ -1,9 +1,12 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { useLogin } from "../hooks/useLogin";
+import { useState, useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useLogin } from "../hooks/Auth/useLogin";
+import { UserContext } from "../store/context/UserProvider";
+import useAuth from "../hooks/Auth/useAuth";
 
 const LoginPage = () => {
   const navigate = useNavigate();
+  const { setAuth, setToken } = useContext(UserContext);
   const [formData, setFormData] = useState({
     username: "",
     password: ""
@@ -17,12 +20,14 @@ const LoginPage = () => {
   // console.log(formData);
   const { mutate: userLogin } = useLogin({
     onSuccess: (data) => {
-      console.log("LOGIN success payload:", data);
-      if (data?.success) navigate("/home");
-      else setFatalErrorMsg(data?.message ?? "Login failed.");
+      console.log("Login success payload:", data);
+      if (data?.success) {
+        setAuth(data.data.user.user_id);
+        setToken(data.data.accessToken);
+      }
     },
     onError: (error) => {
-      console.log("LOGIN error:", {
+      console.log("Login error:", {
         status: error?.response?.status,
         data: error?.response?.data,
         message: error?.message,

@@ -9,7 +9,7 @@ const ErrorFetching = ({
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate("/home");
+      navigate("/");
     }, redirectDelay);
     return () => clearTimeout(timer);
   }, [navigate, redirectDelay]);
