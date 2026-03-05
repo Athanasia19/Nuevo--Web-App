@@ -1,15 +1,15 @@
-import { useQueryClient, useMutation } from "@tanstack/react-query";
-import { userLogin } from "../services/api/userApi";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { userRegister } from "../../services/api/userApi";
 
 
-export const useLogin = (options) => {
+export const useRegister = (options) => {
    const queryClient = useQueryClient();
 
    return useMutation({
-      mutationKey: ["userLogin"],
-      mutationFn: (userLogin),
+      mutationKey: ["userRegister"],
+      mutationFn: (userRegister),
       onSuccess: (data, variables, context) => {
-         queryClient.invalidateQueries(["userLogin"]);
+         queryClient.invalidateQueries(["userRegister"]);
          options.onSuccess?.(data, variables, context);
       },
       onError: (error, variables, context) => {
