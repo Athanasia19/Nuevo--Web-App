@@ -42,7 +42,6 @@ export const userRegister = async (formData) => {
 // GET USER PROFILE
 export const userProfile = async () => {
    try {
-      
       const res = await axiosApi.get("/user/profile", {
          headers: {
             "Content-Type": "application/json",

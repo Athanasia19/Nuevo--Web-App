@@ -3,7 +3,7 @@ import { getAllRecipes } from "../../services/api/recipeApi";
 import { UserContext } from "../../store/context/UserProvider";
 import { useContext } from "react";
 
-const useRecipe = () => {
+const useRecipes = () => {
    const { auth } = useContext(UserContext);
 
    return useQuery({
@@ -13,4 +13,4 @@ const useRecipe = () => {
    });
 }
 
-export default useRecipe;
+export default useRecipes;

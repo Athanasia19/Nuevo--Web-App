@@ -12,10 +12,10 @@ const UserProvider = ({ children }) => {
 
    // console.log(token);
    useEffect(() => {
-      if (!token) {
+      if (!token && !auth) {
          navigate("/login");
       }
-      else if (token) {
+      else if (token && auth) {
          navigate("/");
       }
    }, [token])

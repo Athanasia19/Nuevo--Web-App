@@ -13,7 +13,7 @@ export const getAllRecipes = async () => {
          },
       });
 
-      console.log(res.data);
+      // console.log(res.data);
 
       return res.data.data;
    } catch (error) {
@@ -23,3 +23,45 @@ export const getAllRecipes = async () => {
       throw error;
    }
 }
+
+export const getFavorites = async () => {
+   try {
+      const res = await axiosApi.get("/recipe/get-favorites", {
+         headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+         },
+      });
+
+      // console.log(res.data);
+
+      return res.data.data;
+   } catch (error) {
+      if (error.response?.status === 401) {
+         error.message = "Invalid credentials";
+      }
+      throw error;
+   }
+}
+
+export const toggleFavorite = async (id) => {
+   try {
+      const res = await axiosApi.post("/recipe/add-favorites", id, {
+         headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+         },
+      });
+
+      console.log(res.data);
+
+      return res.data;
+   } catch (error) {
+      if (error.response?.status === 401) {
+         error.message = "Invalid credentials";
+      }
+      throw error;
+   }
+}
+
+
