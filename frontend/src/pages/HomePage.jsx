@@ -1,10 +1,10 @@
 import RecipeCard from "../components/card/RecipeCard";
-import useRecipe from "../hooks/Recipe/useRecipe";
+import useRecipes from "../hooks/Recipe/useRecipes";
 
 const Home = () => {
-  const { data: getAllRecipes } = useRecipe();
+  const { data: getAllRecipes } = useRecipes();
 
-  console.log("Recipes: ", getAllRecipes);
+  // console.log("Recipes: ", getAllRecipes);
   return (
     <div className="min-h-screen flex flex-col py-5 px-10">
       <h1 className="text-2xl font-bold">Recipe List</h1>

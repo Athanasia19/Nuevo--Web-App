@@ -1,21 +1,22 @@
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-// import { useEffect } from "react";
-import { Outlet, /* useNavigate */ } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/Auth/useAuth";
 import StatusPage from "../pages/StatusPage";
 
 const PrivateRoutes = () => {
   const { data: userProfile, isLoading, isError } = useAuth();
-  // const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+  const navigate = useNavigate();
 
-  // useEffect(() => {
-  //   if (!userProfile) {
-  //     navigate("/login");
-  //   }
-  //   else {
-  //     navigate("/");
-  //   }
-  // }, [userProfile])
+  useEffect(() => {
+    if (userProfile && token) {
+      navigate("/");
+    }
+    else {
+      navigate("/login");
+    }
+  }, [userProfile]);
 
   if (isLoading) {
     return (
@@ -35,7 +36,7 @@ const PrivateRoutes = () => {
   //   )
   // }
 
-  if (userProfile) {
+  if (token && userProfile) {
     return (
       <Outlet />
     )
