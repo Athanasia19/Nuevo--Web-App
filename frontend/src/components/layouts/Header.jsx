@@ -35,7 +35,7 @@ const Header = () => {
                 <Link to="/">Home</Link>
               </li>
               <li>
-                <Link>Favorites</Link>
+                <Link to="/favorite">Favorites</Link>
               </li>
               <li>
                 <button
