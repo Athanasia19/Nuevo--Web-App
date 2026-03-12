@@ -6,6 +6,7 @@ import StatusPage from "../pages/StatusPage";
 import HomePage from "../pages/HomePage";
 import RegisterPage from "../pages/RegisterPage";
 import UserProvider from "../store/context/UserProvider";
+import RecipeFavoritePage from "../pages/RecipeFavoritePage";
 
 const MainRoutes = () => {
   return (
@@ -17,6 +18,7 @@ const MainRoutes = () => {
         <Route element={<PrivateRoutes />}>
           <Route element={<MainLayout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/favorite" element={<RecipeFavoritePage />} />
             <Route path="access-denied" element={<StatusPage status={403} />} />
           </Route>
         </Route>
