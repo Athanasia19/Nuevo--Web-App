@@ -57,3 +57,23 @@ export const userProfile = async () => {
       throw error;
    }
 };
+
+export const userLogout = async () => {
+   localStorage.removeItem("token");
+   // try {
+   //    const res = await axiosApi.post("/auth/logout", {}, {
+   //       headers: {
+   //          "Content-Type": "application/json",
+   //          "Authorization": `Bearer ${localStorage.getItem("token")}`
+   //       },
+   //       withCredentials: true
+   //    });
+   //    localStorage.removeItem("token");
+   //    return res.data;
+   // } catch (error) {
+   //    if (error.response?.status === 401) {
+   //       error.message = "Invalid credentials";
+   //    }
+   //    throw error;
+   // }
+};

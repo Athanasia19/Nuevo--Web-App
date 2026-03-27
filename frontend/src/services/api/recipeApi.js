@@ -64,4 +64,22 @@ export const toggleFavorite = async (id) => {
    }
 }
 
+export const userRecipes = async () => {
+   try {
+      const res = await axiosApi.get("/recipe/user/get-all", {
+         headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+         },
+      });
 
+      // console.log(res.data);
+
+      return res.data;
+   } catch (error) {
+      if (error.response?.status === 401) {
+         error.message = "Invalid credentials";
+      }
+      throw error;
+   }
+}
