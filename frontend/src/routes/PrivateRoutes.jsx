@@ -16,7 +16,7 @@ const PrivateRoutes = () => {
     else {
       navigate("/login");
     }
-  }, [userProfile]);
+  }, [userProfile, token]);
 
   if (isLoading) {
     return (
